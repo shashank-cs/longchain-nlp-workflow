@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  langchain-nlp:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./chroma_db:/app/chroma_db
+    restart: unless-stopped
+
+  # Optional: Add a database service for production
+  # postgres:
+  #   image: postgres:13
+  #   environment:
+  #     POSTGRES_DB: nlp_workflow
+  #     POSTGRES_USER: nlp_user
+  #     POSTGRES_PASSWORD: nlp_password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+volumes:
+  postgres_data:

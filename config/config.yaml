@@ -1,0 +1,30 @@
+# Configuration for LangChain NLP Workflow
+api_keys:
+  openai_api_key: "your-openai-api-key-here"
+  # Add other API keys as needed
+
+models:
+  default_llm: "gpt-3.5-turbo"
+  embedding_model: "text-embedding-ada-002"
+
+workflows:
+  document_processing:
+    chunk_size: 1000
+    chunk_overlap: 200
+
+  summarization:
+    max_tokens: 500
+    temperature: 0.3
+
+  question_answering:
+    max_tokens: 300
+    temperature: 0.1
+    top_k: 5
+
+vector_store:
+  type: "chroma"
+  persist_directory: "./chroma_db"
+
+logging:
+  level: "INFO"
+  file: "logs/workflow.log"
